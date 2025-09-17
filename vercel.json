@@ -7,10 +7,10 @@
       "use": "@vercel/static"
     }
   ],
-  "routes": [
+  "rewrites": [
     {
-      "src": "/(.*)",
-      "dest": "/index-supabase.html"
+      "source": "/(.*)",
+      "destination": "/index-supabase.html"
     }
   ],
   "headers": [
