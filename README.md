@@ -1,102 +1,42 @@
-# 📚 Book Cover Swipe App
+# Book Swipe
 
-A modern, interactive web application that lets users swipe through book covers like a dating app, helping them discover their next favorite read!
+A small web app for swiping through book covers and marking the ones that interest you.
 
-## ✨ Features
+## What it does
 
-### 🔐 Simple Login System
-- Enter your name to start (no password required)
-- Session persists until logout
-- Personalized welcome message
+- Shows 43 book covers one at a time. Swipe right for interested, left for not interested.
+- Works with mouse, touch or the arrow keys. Escape undoes the last swipe.
+- Shows a summary at the end, and a history where you can change any answer.
 
-### 🎯 Swipe Interface
-- **Swipe Right**: Mark as "Interested" 
-- **Swipe Left**: Mark as "Not Interested"
-- Smooth animations and visual feedback
-- Progress tracking (e.g., "3 of 40 books")
-- Keyboard shortcuts (Arrow keys, Escape for undo)
+You enter a name to start. It is only a label, not a login: there is no password.
 
-### ↩️ Backtrack System
-- **Undo Button**: Reverse your last swipe
-- **Previous Button**: Go back through history
-- Visual feedback for all actions
+## Run it
 
-### 📊 Data Management
-- **Activity Logging**: All swipes are recorded with timestamps
-- **Editable History**: Change your mind about any book
-- **Session Summary**: View your stats at the end
-- **Persistent Storage**: Data saved locally in browser
+You need Python 3. There is nothing to install.
 
-### 🎨 Modern UI
-- Responsive design (works on desktop and mobile)
-- Beautiful gradient backgrounds
-- Card-based interface with smooth animations
-- Intuitive touch and mouse controls
-
-## 🚀 Getting Started
-
-1. **Open the App**: Simply open `index.html` in your web browser
-2. **Login**: Enter your name and click "Start Swiping"
-3. **Swipe Away**: Use mouse/touch to swipe left or right on book covers
-4. **Track Progress**: Watch your progress bar and stats
-5. **Review History**: View and edit your swipe history anytime
-
-## 📁 File Structure
-
-```
-Image_swipe_app/
-├── index.html              # Main HTML file
-├── css/
-│   └── styles.css          # All styling
-├── js/
-│   └── app.js             # Main application logic
-├── book_covers_09172025/   # Book cover images
-├── user_data/             # User data storage (auto-created)
-└── README.md              # This file
+```bash
+python3 server.py
 ```
 
-## 🎮 Controls
+Then open http://localhost:8000. Your swipes are saved in the browser and in `user_data/<name>.json`. The server accepts connections from other devices on your network, so stop it when you are done.
 
-### Mouse/Touch
-- **Click and Drag**: Swipe cards left or right
-- **Click Buttons**: Use action buttons for precise control
+## How it is built
 
-### Keyboard
-- **Left Arrow**: Swipe left (Not Interested)
-- **Right Arrow**: Swipe right (Interested)  
-- **Escape**: Undo last swipe
+Plain HTML, CSS and JavaScript, with no framework. There are two versions:
 
-## 📊 Data Storage
+| Version | Files | Saves to |
+|---|---|---|
+| Local | `index.html`, `js/app.js`, `server.py` | The browser and a JSON file |
+| Supabase | `index-supabase.html`, `js/supabase-app.js` | A Supabase database |
 
-- User data is stored locally in the browser
-- Each user's swipe history is saved separately
-- Data includes: book name, action, timestamp
-- Fully editable - change your mind anytime!
+For the Supabase version, run `supabase-schema.sql` in your own project, upload the covers to the `book-covers` bucket, and put your project URL and anon key in `js/supabase-config.js`.
 
-## 🔧 Technical Details
+**Do not put private data in the Supabase version.** Its database rules let anyone with the public key read and change every user's swipes.
 
-- **Frontend**: Pure HTML5, CSS3, JavaScript (no frameworks)
-- **Storage**: Browser localStorage
-- **Images**: WebP format for optimal performance
-- **Responsive**: Mobile-first design approach
+## Status and limits
 
-## 🎯 How It Works
-
-1. **Login**: Simple name-based authentication
-2. **Image Loading**: Dynamically loads book covers from the folder
-3. **Swipe Detection**: Calculates swipe direction and threshold
-4. **Data Recording**: Logs each action with timestamp
-5. **History Management**: Allows editing and backtracking
-6. **Session Summary**: Shows statistics and completion status
-
-## 🌟 Future Enhancements
-
-- Book details and descriptions
-- Export data to CSV/JSON
-- Multiple user profiles
-- Book recommendations based on preferences
-- Social sharing features
-
----
-
-**Enjoy discovering your next favorite book! 📖✨**
+- A small project from September 2025, not actively developed.
+- The book list is written into the code. To change it, edit `loadBooks()` in the version you use.
+- Each time you enter your name you start again from the first book, and your new swipes replace the saved ones in the local version.
+- Going back with Previous and swiping again counts that book twice. Use Undo instead.
+- Book covers belong to their publishers.
